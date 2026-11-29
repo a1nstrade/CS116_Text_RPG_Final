@@ -10,11 +10,11 @@ Check off tasks only after they are working. The phases are a suggested workflow
 
 **Objective:** Decide how the game works and how its classes fit together.
 
-- [ ] Choose the dungeon theme and overall game concept.
-- [ ] Define the win condition.
-- [ ] Define the loss condition.
-- [ ] Plan at least three playable character types.
-- [ ] Plan at least five total `Actor` subclasses.
+- [/] Choose the dungeon theme and overall game concept.
+- [/] Define the win condition.
+- [/] Define the loss condition.
+- [/] Plan at least three playable character types.
+- [/] Plan at least five total `Actor` subclasses.
 - [ ] Plan dungeon room choices and event types.
 - [ ] Sketch a class diagram.
 
