@@ -12,9 +12,10 @@ public class Commando extends Actor{
 		return ammo;
 	}
 	
-	public void shoot() {
+	public void shoot(Actor enemy) {
 		if (ammo > 0) {
 			ammo -= 1;
+			enemy.takeDamage(12);
 		} else {
 			System.out.println("Can't shoot! Out of ammo.");
 		}

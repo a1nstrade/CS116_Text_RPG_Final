@@ -4,6 +4,8 @@ Personal notes for the **Text-Based RPG Dungeon Game** (CS-116, Fall 2026).
 
 > This is a working notebook, not a record of completed features.
 
+I want also to have an option to run from encounters to the next stage but also HAN-D's shop will have a 33% chance to become an option when advancing to the next stage (this would be so if a player runs from an encounter if they're about to die and maybe get lucky on getting a HAN-D shop option). and also i want to implement something where if they run, they get half of whatever rewards are given after each enemy/stage clear.
+
 ## Game Concept
 
 **Theme / setting:**  
