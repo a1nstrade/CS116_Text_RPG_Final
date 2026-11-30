@@ -6,16 +6,21 @@
 
 Check off tasks only after they are working. The phases are a suggested workflow; the requirements are based on the assignment.
 
+**Checklist Key:**
+- `[x]` Completed
+- `[/]` In progress / partially completed
+- `[ ]` Not started
+
 ## Phase 1 — Planning & Design
 
 **Objective:** Decide how the game works and how its classes fit together.
 
-- [/] Choose the dungeon theme and overall game concept.
-- [/] Define the win condition.
-- [/] Define the loss condition.
-- [/] Plan at least three playable character types.
-- [/] Plan at least five total `Actor` subclasses.
-- [ ] Plan dungeon room choices and event types.
+- [x] Choose the dungeon theme and overall game concept.
+- [x] Define the win condition.
+- [x] Define the loss condition.
+- [x] Plan at least three playable character types.
+- [x] Plan at least five total `Actor` subclasses.
+- [/] Plan dungeon room choices and event types.
 - [ ] Sketch a class diagram.
 
 **Done when:** The main game rules and class relationships are clear.
@@ -24,16 +29,88 @@ Check off tasks only after they are working. The phases are a suggested workflow
 
 **Objective:** Build and test the character hierarchy.
 
-- [ ] Create an `Actor` superclass.
-- [ ] Add `String name`.
-- [ ] Add a health-point attribute.
-- [ ] Add shared character methods as needed.
-- [ ] Create at least five subclasses of `Actor`.
-- [ ] Make at least three subclasses selectable by the player.
-- [ ] Give some subclasses unique attributes.
-- [ ] Give some subclasses unique methods.
-- [ ] Demonstrate polymorphism: different characters respond differently to the same action.
-- [ ] Test character behaviors.
+- [x] Create an `Actor` superclass.
+- [x] Add `String name`.
+- [x] Add health and maximum-health attributes.
+- [x] Add shared character methods.
+- [/] Create at least five subclasses of `Actor` (Commando and Lemurian implemented).
+- [/] Make at least three subclasses selectable by the player (three designed, character selection not implemented).
+- [x] Give some subclasses unique attributes.
+- [x] Give some subclasses unique methods.
+- [ ] Demonstrate polymorphism through overridden shared methods.
+- [/] Test character behaviors.
+
+### Actor Superclass
+
+- [x] Create constructor to initialize name and starting health.
+- [x] Implement `isAlive()`.
+- [x] Implement `takeDamage()` with a minimum of 0 HP.
+- [x] Implement `heal()` with a maximum-health limit.
+- [x] Prevent negative damage and healing amounts.
+- [x] Implement `getHealth()` and `getName()`.
+- [x] Add `burnTimer`.
+- [x] Implement `applyBurn()` to set or refresh the timer to 3.
+- [x] Implement `processBurn()` to deal 3 damage per tick.
+- [x] Test damage, healing, and health limits.
+- [x] Test burn duration and refreshing.
+- [ ] Implement `getMaxHealth()` for percentage-based encounter healing.
+
+### Commando
+
+- [x] Create `Commando` subclass.
+- [x] Set starting health to 110 HP.
+- [x] Set starting ammunition to 20.
+- [x] Implement `getAmmo()`.
+- [x] Implement `shoot()` dealing 12 damage per bullet.
+- [x] Implement `meleeAttack()` dealing 5 damage.
+- [x] Implement `collectAmmo()`.
+- [x] Prevent ammunition from dropping below zero.
+- [x] Test ranged and melee attacks.
+- [x] Test ammunition consumption and collection.
+- [ ] Connect ammunition collection to dungeon rewards.
+
+### Artificer
+
+- [x] Plan elemental attacks and generator energy.
+- [x] Decide on manual recharging that consumes a turn.
+- [ ] Create `Artificer.java`.
+- [ ] Implement energy tracking.
+- [ ] Implement elemental attacks.
+- [ ] Implement generator recharging.
+- [ ] Test Artificer's combat mechanics.
+
+### Mercenary
+
+- [x] Plan armor durability and defensive combat.
+- [x] Plan armor recovery through room clears and HAN-D repairs.
+- [ ] Create `Mercenary.java`.
+- [ ] Implement armor durability.
+- [ ] Implement damage reduction.
+- [ ] Implement `slash()` and `block()`.
+- [ ] Implement armor recovery and repairs.
+- [ ] Test Mercenary's combat mechanics.
+
+### Lemurian
+
+- [x] Create `Lemurian` subclass.
+- [x] Set starting health to 50 HP.
+- [x] Implement normal attack dealing 10 damage.
+- [x] Add `burnUses` with 2 uses per encounter.
+- [x] Implement `getBurnUses()`.
+- [x] Implement `burnAttack()` dealing 15 immediate damage.
+- [x] Prevent Burn Attack usage beyond the limit.
+- [x] Test immediate burn damage and usage limits.
+- [ ] Connect `burnAttack()` to `applyBurn()`.
+- [ ] Process burning automatically during combat.
+- [ ] Implement randomized normal and burn attacks.
+- [ ] Test the complete burn mechanic during combat.
+
+### Additional Characters
+
+- [ ] Create Rock Golem subclass.
+- [ ] Create Colossus subclass.
+- [ ] Create HAN-D NPC subclass.
+- [ ] Test additional character behaviors.
 
 **Done when:** Character classes compile and demonstrate inheritance and polymorphism.
 
@@ -49,80 +126,40 @@ Check off tasks only after they are working. The phases are a suggested workflow
 - [ ] Verify that playthroughs encounter mostly different events.
 - [ ] Show event descriptions and their effects clearly.
 
+### Planned Events and Rewards
+
+- [x] Design automatic healing after encounter clears (15% maximum HP).
+- [x] Plan reduced rewards for escaping encounters.
+- [x] Plan ammunition rewards for Commando.
+- [x] Plan possible armor recovery after clearing rooms.
+- [x] Plan medkits and the Bungus item.
+- [ ] Implement encounter-clear healing.
+- [ ] Implement encounter rewards.
+- [ ] Implement escape rewards.
+- [ ] Implement item drops and item effects.
+
 **Done when:** Events can occur and update game state.
 
 ## Phase 4 — Dungeon & Core Gameplay
 
 **Objective:** Connect character choice, rooms, events, and game endings.
 
-- [ ] Create an application class with `main()`.
+- [x] Create an application class with `main()`.
 - [ ] Guide the player through character selection.
 - [ ] Offer multiple dungeon rooms to choose from.
 - [ ] Allow room selection throughout gameplay.
 - [ ] Trigger a room event after entering.
-- [ ] Allow responses to events when needed.
+- [ ] Allow responses to dungeon events when needed.
 - [ ] Continue until the player dies or finishes the dungeon.
-- [ ] Implement win and loss conditions.
+- [/] Implement win and loss conditions (working for the combat prototype).
 
-**Done when:** A full game can be played from start to finish.
+### Interactive Combat Prototype
 
-## Phase 5 — Game Flow & User Experience
-
-**Objective:** Make the console game easy to understand and replay.
-
-- [ ] Explain the available choices at each step.
-- [ ] Display changes to the player's state after events.
-- [ ] Handle invalid player choices.
-- [ ] Display a clear win or loss result.
-- [ ] Let the player restart or exit.
-- [ ] Test multiple playthroughs.
-
-**Done when:** The complete gameplay loop is understandable and reliable.
-
-## Phase 6 — Optional Extra Credit (+20 Points)
-
-**Objective:** Implement **at least one** optional feature if pursuing extra credit.
-
-- [ ] Choose an optional feature:
-  - [ ] Multiplayer: control a team of main characters, with events interacting with all members.
-  - [ ] NPCs: design and use at least three NPC types as `Actor` subclasses; events contain NPCs.
-  - [ ] File-based events: store at least 50 different event objects' details in a file and load them at startup.
-  - [ ] Save/load: save progress, exit, and later resume the game.
-- [ ] Implement and test the chosen feature.
-- [ ] Record the implemented feature in the README.
-
-**Done when:** At least one optional feature meets the assignment description.
-
-## Phase 7 — Testing, Documentation & Submission
-
-**Objective:** Prepare all required deliverables.
-
-- [ ] Test a winning playthrough.
-- [ ] Test a losing playthrough.
-- [ ] Test restarting and exiting.
-- [ ] Verify random or pseudo-random events.
-- [ ] Verify the required classes and polymorphism.
-- [ ] Finalize the class diagram. **(20 points)**
-- [ ] ZIP the complete Java project. **(70 points + potential 20 extra)**
-- [ ] Complete `README.md` with:
-  - [ ] How to start the game.
-  - [ ] Which optional features were implemented.
-  - [ ] How polymorphism is implemented.
-- [ ] Submit all three deliverables on Canvas. **(README: 10 points)**
-
-**Done when:** The class diagram, Java ZIP, and README are ready to submit.
-
----
-
-## Assignment Reminders
-
-- Maximum team size: **3 students**.
-- One team member fills out the team information form.
-- One Canvas submission per team.
-- Base project: **100 points**, plus **20 possible extra-credit points**.
-
-## Current Focus
-
-**Phase:**  
-**Next task:**  
-**Blocker / question:**  
+- [x] Create a combat encounter between Commando and Lemurian.
+- [x] Implement a combat loop using `while`.
+- [x] Use `Scanner` to accept player input.
+- [x] Display Shoot and Kick actions.
+- [x] Execute the selected combat action.
+- [x] Allow Lemurian to attack when it survives.
+- [x] Prevent defeated enemies from attacking.
+- [x] Display current HP
