@@ -38,7 +38,7 @@ Commando is a ranged fighter who relies on limited ammunition.
 
 - **Starting Health:** 110 HP
 - **Starting Ammunition:** 20 bullets
-- **Shoot:** Deals 12 damage and consumes one bullet.
+- **Shoot:** Deals 15 damage and consumes one bullet.
 - **Kick:** Deals 5 damage without consuming ammunition.
 - **Ammo Collection:** Allows ammunition to be replenished.
 
@@ -46,50 +46,21 @@ Commando cannot shoot without ammunition but can continue fighting using melee a
 
 ### Artificer
 
-**Status:** Planned.
+**Status:** Implemented and tested in a standalone fight.
 
-Artificer specializes in elemental attacks powered by a handheld energy generator.
-
-- Uses energy to perform elemental attacks.
-- Can manually recharge the generator.
-- Recharging consumes one combat turn.
-- Requires energy management to use special attacks effectively.
+Artificer starts with 90 HP and 100 energy. Flame Chakrams costs 40 energy, deals 20 immediate damage, applies burn, and has a 25% chance to make the target skip its next attack. Melee deals 5 damage and costs no energy. Recharge restores 60 energy up to 100 and spends a turn.
 
 ### Mercenary
 
-**Status:** Planned.
+**Status:** Implemented and tested in a standalone fight.
 
-Mercenary is a defensive melee fighter who relies on armor durability.
-
-- Uses melee attacks and blocking.
-- Armor absorbs incoming damage.
-- Armor durability decreases when absorbing damage.
-- Damaged armor becomes less effective.
-- Armor may recover after room clears or be repaired at HAN-D's shop.
+Mercenary starts with 125 HP and 100 armor. Slash deals 12 damage. Armor absorbs half the incoming damage above 50 durability, one quarter from 1 to 50, and zero at 0. The absorbed amount rounds down. Positive hits wear armor down by their original damage. Block halves the damage that gets through armor on the next positive hit. Focused Strike costs 15 armor to charge, then automatically deals 28 damage on Mercenary’s next turn if he survives.
 
 ## Enemies and NPCs
 
 ### Lemurian
 
-**Status:** Normal attack and immediate Burn Attack implemented.
-
-- **Starting Health:** 50 HP
-- **Normal Attack:** Deals 10 damage.
-- **Burn Attack:** Deals 15 immediate damage.
-- **Burn Attack Limit:** 2 uses per encounter.
-
-A separate burn status system has also been implemented in the `Actor` class.
-
-The burn status:
-
-- Deals 3 damage per tick.
-- Lasts 3 ticks.
-- Refreshes to 3 ticks when reapplied.
-- Does not stack additional damage.
-
-Connecting Lemurian's Burn Attack to the burn status and automatically processing it during combat are still in development.
-
-Lemurian will eventually randomly choose between its available attacks.
+Lemurian starts with 50 HP. A normal attack deals 10 damage. Burn Attack deals 15 immediate damage and starts or refreshes a three tick burn, dealing 3 damage per tick. Lemurian has two Burn Attack uses per encounter. It has a 50% chance to choose Burn Attack while uses remain, then falls back to normal attacks.
 
 ### Other Planned Characters
 
@@ -99,54 +70,7 @@ Lemurian will eventually randomly choose between its available attacks.
 
 ## Current Implemented Features
 
-### Actor System
-
-The `Actor` superclass provides shared character functionality:
-
-- Character name and current health.
-- Maximum health tracking.
-- Damage and healing.
-- Health minimum and maximum limits.
-- Character survival checks.
-- Burn status application and processing.
-
-The currently implemented subclasses are `Commando` and `Lemurian`.
-
-### Interactive Combat
-
-The current prototype supports a playable turn-based encounter between Commando and Lemurian.
-
-Players can:
-
-- Choose Shoot or Kick.
-- View their health and ammunition.
-- View the enemy's health.
-- See the current turn number.
-- Receive feedback for invalid choices.
-- Continue fighting until a character is defeated.
-
-Lemurian currently responds with a normal attack after each valid player action, provided it is still alive.
-
-### Input Validation
-
-The combat system uses Java's `Scanner` class to read player input.
-
-It handles:
-
-- Invalid numeric menu choices.
-- Non-numeric input.
-- Shooting attempts when ammunition is empty.
-
-Invalid choices and out-of-ammo attempts do not consume a combat turn.
-
-### Combat Results
-
-At the end of an encounter, the program displays:
-
-- The winning character.
-- Commando's remaining HP.
-- Lemurian's remaining HP.
-- Remaining ammunition.
+`Actor` manages health, healing, burn, and flinch. Commando, Artificer, Mercenary, and Lemurian extend it. The combat prototypes support individual character abilities, input validation, randomized Lemurian attacks, and encounter results.
 
 ## Planned Gameplay Mechanics
 
@@ -182,34 +106,21 @@ The completed game will include random or pseudo-random dungeon events and more 
 
 ## How to Run the Current Prototype
 
-### Requirements
+The three standalone fights use the same basic turn order. Burn ticks at the start of the affected actor’s turn. A surviving Lemurian checks flinch before attacking. Invalid input or an unaffordable attack repeats the player prompt without advancing combat.
 
-- Java Development Kit (JDK)
-- Eclipse IDE or another Java-compatible development environment
+Right click one of these classes under `src/` in Eclipse and choose **Run As → Java Application**:
 
-### Instructions
+* `CommandoTesting.java` for Shoot and Kick.
+* `ArtificerTesting.java` for Flame Chakrams, Melee, and Recharge.
+* `MercenaryTesting.java` for Slash, Block, and Focused Strike.
 
-1. Clone or download this repository.
-2. Open the Java project in Eclipse.
-3. Navigate to `src/Main.java`.
-4. Right-click `Main.java`.
-5. Select **Run As → Java Application**.
-6. Follow the combat menu in the Eclipse Console.
-
-### Current Controls
-
-| Input | Action |
-|---|---|
-| `1` | Shoot |
-| `2` | Kick |
-
-The current program runs a single Commando versus Lemurian combat encounter. Dungeon exploration, character selection, and restarting are not yet implemented.
+Each runner plays one fight against Lemurian and displays the winner. `Main.java` is currently a stub. Character selection and shared combat integration are next.
 
 ## Object-Oriented Programming
 
 ### Inheritance
 
-`Commando` and `Lemurian` extend the `Actor` superclass.
+`Commando`, `Artificer`, `Mercenary`, and `Lemurian` extend the `Actor` superclass.
 
 They inherit shared methods for managing health, taking damage, healing, and checking whether a character is alive.
 
@@ -221,45 +132,18 @@ Public methods provide controlled access to these values and handle changes to c
 
 ### Polymorphism
 
-Polymorphism is a required project feature and is planned for a future development stage.
-
-The current implementation uses inheritance and character-specific methods, but does not yet demonstrate polymorphism through shared overridden attack methods.
+`Mercenary` overrides `takeDamage(int)` to apply armor and Block before calling `super.takeDamage(...)`. Attacks that receive him as an `Actor` still run his override.
 
 ## Testing
 
-The following features have been successfully tested during development:
-
-- Actor initialization.
-- Damage and healing behavior.
-- Minimum and maximum health limits.
-- Ammunition consumption and collection.
-- Commando ranged and melee attacks.
-- Lemurian normal attack.
-- Burn Attack immediate damage and usage limits.
-- Three-turn burn damage.
-- Burn duration refreshing.
-- Interactive combat encounters.
-- Combat winner detection.
-- Invalid input handling.
-- Out-of-ammo handling.
-- Turn counter behavior.
+Development checks covered status effects, invalid input retries, Artificer’s energy use and recharge, Mercenary’s armor and Block, and Focused Strike’s automatic release. Each character has a separate playable combat prototype.
 
 ## Remaining Development Work
 
-Major remaining objectives include:
-
-- Complete Lemurian's burn effect integration.
-- Randomize enemy attack selection.
-- Implement Artificer and Mercenary.
-- Create additional enemies and NPCs.
-- Demonstrate polymorphism.
-- Implement the `Event` class and its `happens(...)` method.
-- Build dungeon room selection and exploration.
-- Implement rewards, inventory, shops, and escape mechanics.
-- Add encounter-clear healing.
-- Implement the final Teleporter Boss.
-- Add game restart and exit options.
-- Complete the class diagram and final documentation.
+* Add character selection to `Main.java` and connect it to shared combat.
+* Add at least one more `Actor` subclass to meet the five subclass minimum.
+* Implement `Event`, room choices, randomized room events, the final boss, and restart or exit.
+* Complete the UML diagram, update the README for the finished game, and package the Java project ZIP.
 
 ## Project Information
 

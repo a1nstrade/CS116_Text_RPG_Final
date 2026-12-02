@@ -66,7 +66,7 @@ These mechanics have been decided, but not all have been programmed.
 - Ammunition: 20 bullets
 
 **Abilities**
-- `shoot(Actor enemy)` — Deals 12 damage and consumes one bullet.
+- `shoot(Actor enemy)` — Deals 15 damage and consumes one bullet.
 - `meleeAttack(Actor enemy)` — Deals 5 damage, currently displayed as Kick.
 - `collectAmmo(int amount)` — Collects additional ammunition.
 - `getAmmo()` — Returns current ammunition.
@@ -84,87 +84,23 @@ These mechanics have been decided, but not all have been programmed.
 
 ### Artificer
 
-**Status:** Designed, not implemented.
+**Status:** Implemented and tested in a standalone fight.
 
-**Role:** Elemental damage dealer using generator energy.
-
-**Unique Attribute**
-- `energy`
-
-**Planned Methods**
-- `castElementalAttack()`
-- `recharge()`
-
-**Unique Mechanic**
-- Elemental attacks consume generator energy.
-- Powerful attacks can quickly deplete energy.
-- Recharging the generator consumes one turn.
-- Artificer has comparatively low health and is vulnerable while recharging.
-
-**Undecided**
-- Starting health.
-- Maximum energy.
-- Energy costs.
-- Elemental attack types and damage.
-- Exact recharge amount.
+Artificer starts with 90 HP and 100 energy. Flame Chakrams costs 40 energy, deals 20 immediate damage, applies burn, and has a 25% chance to make the target skip its next attack. Melee deals 5 damage and costs no energy. Recharge restores 60 energy up to 100 and spends a turn.
 
 ### Mercenary
 
-**Status:** Designed, not implemented.
+**Status:** Implemented and tested in a standalone fight.
 
-**Role:** Defensive melee fighter using armor durability.
+Mercenary starts with 125 HP and 100 armor. Slash deals 12 damage. Armor absorbs half the incoming damage above 50 durability, one quarter from 1 to 50, and zero at 0. The absorbed amount rounds down. Positive hits wear armor down by their original damage. Block halves the damage that gets through armor on the next positive hit. Focused Strike costs 15 armor to charge, then automatically deals 28 damage on Mercenary’s next turn if he survives.
 
-**Unique Attribute**
-- `armor`
-
-**Planned Methods**
-- `slash()`
-- `block()`
-
-**Unique Mechanic**
-- Armor absorbs or reduces incoming damage.
-- Armor durability decreases when absorbing damage.
-- Damage reduction becomes weaker as durability decreases.
-- Eventually, damaged armor no longer provides protection.
-- Armor has a small chance of recovering after clearing a dungeon room.
-- Armor can also be repaired at HAN-D's shop.
-
-**Undecided**
-- Starting health.
-- Maximum armor durability.
-- Damage reduction calculations.
-- Armor recovery chance and amount.
-- Repair costs.
+**Future Mercenary work:** Decide the chance and amount of room clear armor recovery, and set repair costs for HAN-D’s shop. With the current damage override, burn ticks also interact with armor and can consume a queued Block.
 
 ## 4. Enemies and NPCs
 
 ### Lemurian
 
-**Status:** Basic attacks implemented; burn integration in progress.
-
-**Starting Attributes**
-- Health: 50 HP
-- Burn Attack uses: 2 per encounter
-
-**Normal Attack**
-- Deals 10 immediate damage.
-
-**Burn Attack**
-- Deals 15 immediate damage.
-- Can be used twice per encounter.
-- Applies a burn lasting 3 damage ticks.
-- Each tick deals 3 damage.
-- Applying another burn refreshes the duration to 3 ticks.
-- Burn damage does not stack.
-- Burn Attack selection will be randomized.
-- Once Burn Attack uses are exhausted, Lemurian can only use its normal attack.
-
-**Implementation Notes**
-- The immediate Burn Attack damage and usage limit are implemented.
-- `Actor.applyBurn()` and `Actor.processBurn()` have been implemented and tested independently.
-- `Lemurian.burnAttack()` still needs to apply the actual burn status.
-- Burn processing still needs to be integrated into combat turns.
-- Randomized attack selection has not been implemented.
+Lemurian starts with 50 HP. A normal attack deals 10 damage. Burn Attack deals 15 immediate damage and starts or refreshes a three tick burn, dealing 3 damage per tick. Lemurian has two Burn Attack uses per encounter. It has a 50% chance to choose Burn Attack while uses remain, then falls back to normal attacks.
 
 ### Rock Golem
 
@@ -220,7 +156,7 @@ These mechanics have been decided, but not all have been programmed.
 
 ### Randomness
 - Dungeon events should vary between playthroughs.
-- Lemurian will randomly select between normal attacks and available Burn Attacks.
+- Lemurian’s attack choice is implemented. Randomized dungeon room events are still planned.
 - Shop opportunities have a planned 33% appearance chance.
 
 ### Questions
@@ -239,6 +175,7 @@ These mechanics have been decided, but not all have been programmed.
 - `health`
 - `maxHealth`
 - `burnTimer`
+- `flinch`
 
 **Methods**
 - `isAlive()`
@@ -248,12 +185,14 @@ These mechanics have been decided, but not all have been programmed.
 - `getName()`
 - `applyBurn()`
 - `processBurn()`
+- `applyFlinch()`
+- `consumeFlinch()`
 
 ### Commando — Implemented
 - Extends `Actor`.
 - Contains unique ammunition tracking and combat methods.
 
-### Lemurian — Partially Implemented
+### Lemurian — Implemented for standalone combat
 - Extends `Actor`.
 - Contains normal and special attack methods.
 - Tracks remaining Burn Attack uses.
@@ -263,16 +202,21 @@ These mechanics have been decided, but not all have been programmed.
 - `String name`
 - `void happens(...)`
 
-### Main — Combat Prototype Implemented
-- Creates Commando and Lemurian.
-- Reads player input using `Scanner`.
-- Controls interactive combat.
-- Displays combat status and results.
+### Application classes
 
-### Polymorphism — Still to Implement
-- Decide which methods should be shared by multiple character subclasses.
-- Override shared methods to produce character-specific behavior.
-- Test and document polymorphism.
+The three standalone fights use the same basic turn order. Burn ticks at the start of the affected actor’s turn. A surviving Lemurian checks flinch before attacking. Invalid input or an unaffordable attack repeats the player prompt without advancing combat.
+
+Right click one of these classes under `src/` in Eclipse and choose **Run As → Java Application**:
+
+* `CommandoTesting.java` for Shoot and Kick.
+* `ArtificerTesting.java` for Flame Chakrams, Melee, and Recharge.
+* `MercenaryTesting.java` for Slash, Block, and Focused Strike.
+
+Each runner plays one fight against Lemurian and displays the winner. `Main.java` is currently a stub. Character selection and shared combat integration are next.
+
+### Polymorphism — Implemented and tested
+
+Mercenary overrides `takeDamage(int)`. The test called it through an `Actor` reference and observed Mercenary’s armor reduction.
 
 ## 8. Java Concepts Learned
 
@@ -312,8 +256,6 @@ These mechanics have been decided, but not all have been programmed.
 - Status processing can change health each turn.
 
 ### Concepts to Learn Next
-- Random number generation.
-- Method overriding and polymorphism.
 - Collections and inventory management.
 - File input/output if needed.
 
@@ -332,21 +274,21 @@ These mechanics have been decided, but not all have been programmed.
 
 ## 10. Questions to Revisit
 
-- [ ] Decide Artificer's final combat statistics.
-- [ ] Decide Mercenary's armor calculations.
+- [x] Set Artificer’s initial combat statistics.
+- [x] Set Mercenary’s armor calculations.
 - [ ] Design Rock Golem behavior.
 - [ ] Design Colossus boss mechanics.
 - [ ] Decide escape success conditions.
 - [ ] Finalize dungeon room progression.
 - [ ] Determine item prices and drop rates.
-- [ ] Decide how to implement polymorphism.
+- [x] Demonstrate polymorphism with Mercenary’s damage override.
 - [ ] Design the final UML class diagram.
 
 ## 11. Useful References
 
-- Course assignment: `Project_2026F(1).pdf`
+- Course assignment: `Project_2026F.pdf`
 - [GitHub Repository](https://github.com/a1nstrade/CS116_Text_RPG_Final)
 
 ---
 
-**Current Development Focus:** Connect Lemurian's Burn Attack to the existing burn status system, then integrate damage-over-time processing and randomized enemy attacks into combat.
+**Current Development Focus:** Add character selection to `Main.java`, then connect the selected character to a shared combat loop.

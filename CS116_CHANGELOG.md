@@ -4,7 +4,29 @@ All notable changes to the CS-116 Text-Based RPG project are documented here.
 
 This changelog tracks implemented features, improvements, fixes, and testing milestones.
 
-## [Unreleased] — Current Development
+## [Unreleased] — Character Combat
+
+### Added
+
+* Artificer with Flame Chakrams, five damage melee, and energy recharge.
+* Mercenary with armor, Slash, Block, and Focused Strike. The strike costs 15 armor to charge and deals 28 damage on his next turn.
+* Single use flinch tracking in `Actor` and three standalone combat runners.
+
+### Changed
+
+* Increased Commando’s shot damage from 12 to 15.
+* Connected Lemurian’s Burn Attack to the burn effect and randomized its counterattacks while burn uses remain.
+* Applied burn before the affected actor acts. A lethal tick prevents its action, and flinch skips an attack after the tick.
+* Moved the Commando encounter from `Main.java` to `CommandoTesting.java`. `Main.java` is a stub for the shared game.
+
+### Tested
+
+* Burn and flinch timing, rejected input, and the fallback after Lemurian spends its burn uses.
+* Artificer’s cast cost, burn, flinch chance, recharge cap, and full encounter.
+* Mercenary’s damage override through an `Actor` reference, armor wear, Block, and one release per Focused Strike charge.
+* Mercenary’s standalone encounter with automatic release on the following turn.
+
+## Earlier Prototype
 
 ### Added
 
@@ -68,16 +90,9 @@ This changelog tracks implemented features, improvements, fixes, and testing mil
 - Invalid numeric and non-numeric input.
 - Out-of-ammo behavior.
 
-### Known Limitations
-- Lemurian's Burn Attack does not yet apply the burn status.
-- Burn processing is not yet integrated into interactive combat.
-- Lemurian's attack selection is not yet randomized.
-- Only Commando and Lemurian have been implemented as subclasses.
-- Dungeon exploration and character selection are not yet implemented.
-- The current program runs a single combat encounter.
-- Polymorphism through overridden shared methods is not yet implemented.
+### Current Limitations
 
----
+Character selection, the shared game loop, room events, dungeon endings, and restart are pending. Four of the required five `Actor` subclasses exist.
 
 ## Changelog Guidelines
 

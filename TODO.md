@@ -33,12 +33,12 @@ Check off tasks only after they are working. The phases are a suggested workflow
 - [x] Add `String name`.
 - [x] Add health and maximum-health attributes.
 - [x] Add shared character methods.
-- [/] Create at least five subclasses of `Actor` (Commando and Lemurian implemented).
-- [/] Make at least three subclasses selectable by the player (three designed, character selection not implemented).
+- [/] Create at least five subclasses of `Actor` (four implemented: Commando, Artificer, Mercenary, and Lemurian).
+- [/] Make at least three subclasses selectable by the player (three implemented, selection pending).
 - [x] Give some subclasses unique attributes.
 - [x] Give some subclasses unique methods.
-- [ ] Demonstrate polymorphism through overridden shared methods.
-- [/] Test character behaviors.
+- [x] Demonstrate polymorphism through overridden shared methods.
+- [x] Test current character behaviors in standalone fights.
 
 ### Actor Superclass
 
@@ -53,6 +53,7 @@ Check off tasks only after they are working. The phases are a suggested workflow
 - [x] Implement `processBurn()` to deal 3 damage per tick.
 - [x] Test damage, healing, and health limits.
 - [x] Test burn duration and refreshing.
+- [x] Add and test single use flinch status.
 - [ ] Implement `getMaxHealth()` for percentage-based encounter healing.
 
 ### Commando
@@ -61,7 +62,7 @@ Check off tasks only after they are working. The phases are a suggested workflow
 - [x] Set starting health to 110 HP.
 - [x] Set starting ammunition to 20.
 - [x] Implement `getAmmo()`.
-- [x] Implement `shoot()` dealing 12 damage per bullet.
+- [x] Implement `shoot()` dealing 15 damage per bullet.
 - [x] Implement `meleeAttack()` dealing 5 damage.
 - [x] Implement `collectAmmo()`.
 - [x] Prevent ammunition from dropping below zero.
@@ -73,22 +74,23 @@ Check off tasks only after they are working. The phases are a suggested workflow
 
 - [x] Plan elemental attacks and generator energy.
 - [x] Decide on manual recharging that consumes a turn.
-- [ ] Create `Artificer.java`.
-- [ ] Implement energy tracking.
-- [ ] Implement elemental attacks.
-- [ ] Implement generator recharging.
-- [ ] Test Artificer's combat mechanics.
+- [x] Create `Artificer.java`.
+- [x] Implement energy tracking.
+- [x] Implement Flame Chakrams with burn and 25% flinch, plus melee.
+- [x] Implement generator recharging.
+- [x] Test Artificer's combat mechanics.
 
 ### Mercenary
 
 - [x] Plan armor durability and defensive combat.
 - [x] Plan armor recovery through room clears and HAN-D repairs.
-- [ ] Create `Mercenary.java`.
-- [ ] Implement armor durability.
-- [ ] Implement damage reduction.
-- [ ] Implement `slash()` and `block()`.
+- [x] Create `Mercenary.java`.
+- [x] Implement armor durability.
+- [x] Implement damage reduction.
+- [x] Implement `slash()` and `block()`.
+- [x] Implement and test Focused Strike charging, armor cost, and automatic release.
 - [ ] Implement armor recovery and repairs.
-- [ ] Test Mercenary's combat mechanics.
+- [x] Test Mercenary's combat mechanics.
 
 ### Lemurian
 
@@ -100,10 +102,10 @@ Check off tasks only after they are working. The phases are a suggested workflow
 - [x] Implement `burnAttack()` dealing 15 immediate damage.
 - [x] Prevent Burn Attack usage beyond the limit.
 - [x] Test immediate burn damage and usage limits.
-- [ ] Connect `burnAttack()` to `applyBurn()`.
-- [ ] Process burning automatically during combat.
-- [ ] Implement randomized normal and burn attacks.
-- [ ] Test the complete burn mechanic during combat.
+- [x] Connect `burnAttack()` to `applyBurn()`.
+- [x] Process burning automatically during combat.
+- [x] Implement randomized normal and burn attacks.
+- [x] Test the complete burn mechanic during combat.
 
 ### Additional Characters
 
@@ -145,7 +147,7 @@ Check off tasks only after they are working. The phases are a suggested workflow
 **Objective:** Connect character choice, rooms, events, and game endings.
 
 - [x] Create an application class with `main()`.
-- [ ] Guide the player through character selection.
+- [ ] Guide the player through character selection in `Main.java` (next).
 - [ ] Offer multiple dungeon rooms to choose from.
 - [ ] Allow room selection throughout gameplay.
 - [ ] Trigger a room event after entering.
@@ -163,3 +165,22 @@ Check off tasks only after they are working. The phases are a suggested workflow
 - [x] Allow Lemurian to attack when it survives.
 - [x] Prevent defeated enemies from attacking.
 - [x] Display current HP
+
+- [x] Add standalone Artificer and Mercenary fights.
+- [x] Keep invalid input and unaffordable actions inside the action prompt.
+- [ ] Run all three characters through a shared combat loop.
+
+## Phase 5 — Game Completion
+
+- [ ] Add the final encounter and dungeon results.
+- [ ] Offer restart or exit after the run.
+
+## Phase 6 — Testing
+
+- [ ] Verify wins, losses, restart, and room event variation in the integrated game.
+
+## Phase 7 — Submission
+
+- [ ] Finish the UML class diagram.
+- [ ] Update the README for the final game and explain polymorphism.
+- [ ] Package and verify the Java project ZIP.
