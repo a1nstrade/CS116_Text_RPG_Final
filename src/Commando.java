@@ -15,7 +15,7 @@ public class Commando extends Actor{
 	public void shoot(Actor enemy) {
 		if (ammo > 0) {
 			ammo -= 1;
-			enemy.takeDamage(12);
+			enemy.takeDamage(15);
 		} else {
 			System.out.println("Can't shoot! Out of ammo.");
 		}

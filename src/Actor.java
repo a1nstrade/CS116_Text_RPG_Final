@@ -5,6 +5,7 @@ public class Actor {
 	private int health;
 	private int maxHealth;
 	private int burnTimer;
+	private boolean flinch = false;
 	
 	public Actor(String name, int health) {
 		this.name = name;
@@ -50,6 +51,19 @@ public class Actor {
 	
 	public String getName() {
 		return name;
+	}
+	
+	public void applyFlinch() {
+		flinch = true;
+	}
+	
+	public boolean consumeFlinch() {
+		if (flinch == true) {
+			flinch = false;
+			return true;
+		} else {
+			return false;
+		}
 	}
 	
 }

@@ -14,6 +14,7 @@ public class Lemurian extends Actor {
 	public void burnAttack(Actor target) {
 		if (burnUses > 0) {
 			target.takeDamage(15);
+			target.applyBurn();
 			burnUses--;
 		}
 	}
