@@ -1,10 +1,10 @@
 
-public class Lemurian extends Actor {
+public class Lemurian extends Enemy {
 	private int burnUses;
 
 	public Lemurian() {
 		
-	super("Lemurian", 50);
+	super("Lemurian", 25);
 	burnUses = 2;
 
 	}
@@ -22,4 +22,16 @@ public class Lemurian extends Actor {
 	public void attack(Actor target) {
 		target.takeDamage(10);
 	}
+
+    @Override
+    public void takeTurn(Player player, java.util.Random random) {
+        // once both burns are used up, the lemurian can only lunge
+        if (burnUses > 0 && random.nextBoolean()) {
+            System.out.println("Lemurian releases flames from its mouth!");
+            burnAttack(player);
+        } else {
+            System.out.println("Lemurian lunges at you!");
+            attack(player);
+        }
+    }
 }

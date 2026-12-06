@@ -36,12 +36,14 @@ public class Actor {
 			health = 0;
 		}
 	}
+	// burn always starts at three turns, even if the actor is already burning
 	public void applyBurn() {
 		burnTimer = 3;
 	}
 	public void processBurn() {
 		if(burnTimer > 0) {
 			takeDamage(3);
+			// count down after dealing this turn's burn damage
 			burnTimer--;
 		}
 	}
@@ -58,6 +60,7 @@ public class Actor {
 	}
 	
 	public boolean consumeFlinch() {
+		// use up the flinch so it only skips one attack
 		if (flinch == true) {
 			flinch = false;
 			return true;
@@ -66,4 +69,13 @@ public class Actor {
 		}
 	}
 	
+
+    public int getMaxHealth() {
+        return maxHealth;
+    }
+
+    public void clearCombatEffects() {
+        burnTimer = 0;
+        flinch = false;
+    }
 }
